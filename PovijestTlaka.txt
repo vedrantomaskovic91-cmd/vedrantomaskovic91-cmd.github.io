@@ -1,0 +1,58 @@
+[
+  {
+    "tlak": "110/80",
+    "sistolički": 110,
+    "dijastolički": 80,
+    "puls": 70,
+    "izmjereno": "2026-12-09T20:26:16.334Z"
+  },
+  {
+    "tlak": "130/100",
+    "sistolički": 130,
+    "dijastolički": 100,
+    "puls": 75,
+    "izmjereno": "2026-12-09T20:27:17.602Z"
+  },
+  {
+    "tlak": "100/70",
+    "sistolički": 100,
+    "dijastolički": 70,
+    "puls": 60,
+    "izmjereno": "2026-12-09T20:28:17.502Z"
+  },
+  {
+    "tlak": "150/100",
+    "sistolički": 150,
+    "dijastolički": 100,
+    "puls": 95,
+    "izmjereno": "2026-12-09T20:29:18.621Z"
+  },
+  {
+    "tlak": "120/80",
+    "sistolički": 120,
+    "dijastolički": 80,
+    "puls": 75,
+    "izmjereno": "2026-12-09T20:30:20.420Z"
+  },
+  {
+    "tlak": "200/150",
+    "sistolički": 200,
+    "dijastolički": 150,
+    "puls": 100,
+    "izmjereno": "2026-12-09T20:35:04.653Z"
+  },
+  {
+    "tlak": "150/140",
+    "sistolički": 150,
+    "dijastolički": 140,
+    "puls": 100,
+    "izmjereno": "2026-12-11T13:40:14.693Z"
+  },
+  {
+    "tlak": "160/130",
+    "sistolički": 160,
+    "dijastolički": 130,
+    "puls": 100,
+    "izmjereno": "2026-12-11T14:02:16.293Z"
+  }
+]

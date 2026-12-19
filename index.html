@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#eef6f4" />
+    <title>TlakApp — mjerenja tlaka</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="TlakApp početna stranica">
+          <span class="brand-mark" aria-hidden="true">+</span>
+          <span>TlakApp</span>
+        </a>
+        <span class="privacy-note"><span class="status-dot"></span>Podaci ostaju na ovom uređaju</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">MOJA MJERENJA</p>
+        <h1 id="page-title">Pratite svoj tlak,<br /><em>jednostavno.</em></h1>
+        <p class="intro-copy">Zabilježite današnje mjerenje u nekoliko sekundi i imajte povijest spremnu za svog liječnika.</p>
+      </section>
+
+      <section class="measurement-card" aria-labelledby="measurement-title">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">NOVO MJERENJE</p>
+            <h2 id="measurement-title">Kako se osjećate danas?</h2>
+          </div>
+          <div class="date-badge" aria-live="polite">
+            <span class="calendar-icon" aria-hidden="true">▣</span>
+            <span id="current-date">Danas</span>
+          </div>
+        </div>
+
+        <form id="measurement-form" novalidate>
+          <div class="fields-grid">
+            <label class="field field-wide" for="systolic">
+              <span>Gornji tlak</span>
+              <span class="input-wrap"><input id="systolic" name="systolic" type="number" inputmode="numeric" min="70" max="250" placeholder="120" required /><small>mmHg</small></span>
+              <small class="field-hint">Sistolički</small>
+            </label>
+            <label class="field" for="diastolic">
+              <span>Donji tlak</span>
+              <span class="input-wrap"><input id="diastolic" name="diastolic" type="number" inputmode="numeric" min="40" max="150" placeholder="80" required /><small>mmHg</small></span>
+              <small class="field-hint">Dijastolički</small>
+            </label>
+            <label class="field" for="pulse">
+              <span>Broj otkucaja srca</span>
+              <span class="input-wrap"><input id="pulse" name="pulse" type="number" inputmode="numeric" min="30" max="220" placeholder="72" required /><small>/min</small></span>
+              <small class="field-hint">Puls u mirovanju</small>
+            </label>
+          </div>
+          <p id="form-message" class="form-message" role="alert" aria-live="polite"></p>
+          <button class="save-button" type="submit"><span aria-hidden="true">＋</span> Spremi mjerenje</button>
+        </form>
+      </section>
+
+      <section class="history-section" aria-labelledby="history-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PREGLED</p>
+            <h2 id="history-title">Povijest mjerenja</h2>
+          </div>
+          <div class="history-actions">
+            <button id="recent-toggle" class="recent-button" type="button" aria-expanded="false" aria-controls="recent-panel">Zadnjih 5 mjerenja</button>
+            <button id="table-toggle" class="recent-button" type="button" aria-expanded="false" aria-controls="table-panel">Otvori tablicu</button>
+            <button id="export-button" class="export-button" type="button">Preuzmi za liječnika</button>
+            <span id="measurement-count" class="count-badge">0 mjerenja</span>
+          </div>
+        </div>
+        <div id="empty-state" class="empty-state">
+          <span class="empty-icon" aria-hidden="true">⌁</span>
+          <p>Još nemate spremljenih mjerenja.</p>
+          <small>Prvo mjerenje pojavit će se ovdje.</small>
+        </div>
+        <div id="history-list" class="history-list" aria-live="polite"></div>
+        <div id="recent-panel" class="recent-panel" hidden>
+          <div class="recent-panel-heading">
+            <div>
+              <p class="eyebrow">BRZI PREGLED</p>
+              <h3>Vaših zadnjih 5 mjerenja</h3>
+            </div>
+            <span class="trend-note">Najnovije prvo</span>
+          </div>
+          <div id="recent-list" class="history-list" aria-live="polite"></div>
+        </div>
+        <div id="table-panel" class="table-panel" hidden>
+          <div class="recent-panel-heading">
+            <div>
+              <p class="eyebrow">STRUKTURIRANI PODACI</p>
+              <h3>Tablica svih mjerenja</h3>
+            </div>
+            <span class="trend-note">Najnovije prvo</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Datum</th><th>Sat</th><th>Gornji tlak</th><th>Donji tlak</th><th>Puls</th><th>Kategorija</th></tr></thead>
+              <tbody id="measurements-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="contacts-section" aria-labelledby="contacts-title">
+        <p class="eyebrow">DIJELJENJE PODATAKA</p>
+        <h2 id="contacts-title">Osobe za dijeljenje</h2>
+        <p class="section-copy">Dodajte email osobe s kojom želite podijeliti svoja mjerenja.</p>
+        <form id="contact-form" class="contact-form" novalidate>
+          <label for="contact-email" class="sr-only">Email kontakt osobe</label>
+          <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="ime@primjer.hr" required />
+          <button type="submit">Spremi kontakt</button>
+        </form>
+        <p id="contact-message" class="contact-message" role="alert" aria-live="polite"></p>
+        <div id="contact-list" class="contact-list" aria-live="polite"></div>
+      </section>
+      <section class="reminders-section" aria-labelledby="reminders-title">
+        <p class="eyebrow">BRIGA O ZDRAVLJU</p>
+        <h2 id="reminders-title">Podsjetnici za mjerenje</h2>
+        <p class="section-copy">Odaberite kada želite dobiti podsjetnik za mjerenje tlaka.</p>
+        <form id="reminders-form" class="reminders-form">
+          <label class="reminder-option"><span><input id="morning-enabled" type="checkbox" /> <strong>Ujutro</strong></span><input id="morning-time" type="time" value="08:00" /></label>
+          <label class="reminder-option"><span><input id="evening-enabled" type="checkbox" /> <strong>Navečer</strong></span><input id="evening-time" type="time" value="20:00" /></label>
+          <button type="submit">Spremi podsjetnike</button>
+        </form>
+        <p id="reminder-message" class="contact-message" role="status" aria-live="polite"></p>
+        <div id="reminder-alert" class="reminder-alert" hidden></div>
+      </section>
+      <footer>Za osobnu evidenciju. Ova aplikacija ne zamjenjuje liječnički pregled.</footer>
+    </main>
+    <div id="high-pressure-modal" class="modal-backdrop" hidden role="presentation">
+      <section class="warning-modal" role="alertdialog" aria-modal="true" aria-labelledby="warning-title" aria-describedby="warning-text">
+        <button id="close-warning" class="modal-close" type="button" aria-label="Zatvori upozorenje">×</button>
+        <span class="modal-warning-icon" aria-hidden="true">!</span>
+        <p class="eyebrow">VAŽNO UPOZORENJE</p>
+        <h2 id="warning-title">Tlak je povišen</h2>
+        <p id="warning-text">Izmjereni tlak je 140/90 ili viši. Javite se svom liječniku radi savjeta.</p>
+        <button id="acknowledge-warning" class="save-button" type="button">Razumijem</button>
+      </section>
+    </div>
+  </body>
+</html>

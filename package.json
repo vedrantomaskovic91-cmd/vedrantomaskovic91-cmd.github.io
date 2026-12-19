@@ -1,0 +1,9 @@
+{
+  "name": "tlak-app",
+  "version": "1.0.0",
+  "description": "CLI aplikacija za povijest krvnog tlaka i pulsa",
+  "private": true,
+  "scripts": {
+    "start": "node TlakApp-VT.js"
+  }
+}
